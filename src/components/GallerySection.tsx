@@ -37,7 +37,7 @@ export const GallerySection: React.FC = () => {
             Drag, throw, or click any frame to explore hackathons, builds &amp; milestones
           </p>
           <p className="md:hidden mx-auto mt-2.5 max-w-xs text-center text-[11px] text-[#D7E2EA]/75 uppercase tracking-widest">
-            Tap any moment to view details
+            Swipe or tap any moment to explore
           </p>
         </FadeIn>
       </div>

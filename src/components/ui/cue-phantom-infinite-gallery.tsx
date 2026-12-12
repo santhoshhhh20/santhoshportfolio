@@ -7,10 +7,14 @@
  * unique single-pass items (no repetition), and typewriter focus mode on click.
  */
 
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+const MobileSkiper49 = lazy(() =>
+  import("@/components/ui/skiper49").then((m) => ({ default: m.Skiper49 }))
+);
 
 export type PhantomGalleryItem = {
   title: string;
@@ -824,30 +828,21 @@ export function PhantomGallery({ items = DEFAULT_ITEMS, className }: PhantomGall
     );
 
     return (
-      <div className={cn("w-full px-4 py-2", className)}>
-        <div className="grid grid-cols-2 gap-3 max-w-md mx-auto">
-          {items.map((item) => (
-            <button
-              key={item.src}
-              type="button"
-              onClick={() => setMobileItem(item)}
-              className="group flex flex-col overflow-hidden rounded-xl border border-white/12 bg-black/50 p-1.5 text-left backdrop-blur-sm transition-transform active:scale-[0.98]"
-            >
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-zinc-900">
-                <img
-                  src={item.src}
-                  alt={item.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="mt-1.5 px-1 flex items-center justify-between gap-1 font-mono text-[10px] text-zinc-300">
-                <span className="truncate font-semibold uppercase">{item.title}</span>
-                <span className="shrink-0 text-zinc-500">{item.year}</span>
-              </div>
-            </button>
-          ))}
-        </div>
+      <div className={cn("w-full py-2", className)}>
+        <Suspense fallback={<div className="h-[370px] w-full" />}>
+          <MobileSkiper49
+            images={items.map((item) => ({
+              src: item.src,
+              alt: item.title,
+              title: item.title,
+              year: item.year,
+            }))}
+            onItemClick={(index) => {
+              const chosen = items[index];
+              if (chosen) setMobileItem(chosen);
+            }}
+          />
+        </Suspense>
         {typeof document !== "undefined" && mobileLightbox
           ? createPortal(mobileLightbox, document.body)
           : mobileLightbox}
