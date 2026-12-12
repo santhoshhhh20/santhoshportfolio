@@ -70,11 +70,11 @@ export const ServicesSection: React.FC = () => {
             <FadeIn 
               key={skill.num} 
               y={30} 
-              delay={index * 0.1}
-              className="border-b border-[rgba(12,12,12,0.15)] py-8 sm:py-10 md:py-12 flex items-center justify-between gap-6 sm:gap-10"
+              delay={index * 0.06}
+              className="border-b border-[rgba(12,12,12,0.15)] py-7 sm:py-10 md:py-12 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-10"
             >
               {/* Number (Left) */}
-              <div className="font-black text-[clamp(3rem,10vw,140px)] leading-none text-[#0C0C0C] select-none min-w-[80px] sm:min-w-[150px]">
+              <div className="font-black text-[clamp(2.5rem,10vw,140px)] leading-none text-[#0C0C0C] select-none sm:min-w-[150px]">
                 {skill.num}
               </div>
 

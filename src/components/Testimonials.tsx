@@ -4,6 +4,7 @@ import {
   ContainerScroll,
   ReviewStars,
 } from "@/components/ui/animated-cards-stack"
+import AnodizedInk from "@/components/ui/anodized-ink"
 
 const TESTIMONIALS = [
   {
@@ -110,8 +111,8 @@ const TESTIMONIALS = [
 
 function getSectionClass(theme: string | undefined) {
   return theme === "dark"
-    ? "bg-[#0C0C0C] text-[#D7E2EA] px-8 pt-32 pb-16 relative z-20"
-    : "bg-accent px-8 py-12 relative z-20"
+    ? "bg-[#0C0C0C] text-[#D7E2EA] px-4 sm:px-8 pt-24 sm:pt-32 pb-16 relative z-20"
+    : "bg-accent px-4 sm:px-8 py-12 relative z-20"
 }
 
 function getReviewStarsClass() {
@@ -131,15 +132,33 @@ export function TestimonialsVariant() {
 
   return (
     <section id="testimonials" className={getSectionClass(theme)}>
-      <div className="max-w-5xl mx-auto mb-10 text-center">
+      {/* Sticky Anodized Ink Background (stays pinned across 300vh scroll without breaking card stickiness) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+        <div className="sticky top-0 h-screen w-full overflow-hidden">
+          <AnodizedInk
+            height="100vh"
+            preset="crimson"
+            colors={{ deep: "#060102", ink: "#d90429", sheen: "#d7e2ea" }}
+            speed={0.75}
+            turbulence={0.95}
+            sheen={0.8}
+            glow={0.7}
+            vignette={0.72}
+            maxDpr={1.25}
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0C0C0C] via-black/30 to-[#0C0C0C]" />
+        </div>
+      </div>
+
+      <div className="max-w-5xl mx-auto mb-10 text-center relative z-10">
         <h3 className="hero-heading uppercase text-center text-4xl font-semibold">Testimonials</h3>
-        <p className="mx-auto mt-2 max-w-lg text-center text-sm opacity-60">
+        <p className="mx-auto mt-2 max-w-lg text-center text-sm opacity-75">
           Here is what clients and designers say about our SaaS ecosystems and collaborations.
         </p>
       </div>
-      <ContainerScroll className="container h-[300vh] ">
-        <div className="sticky left-0 top-0 h-svh w-full py-12">
-          <CardsContainer className="mx-auto size-full h-[450px] w-[350px]">
+      <ContainerScroll className="container h-[300vh] relative z-10">
+        <div className="sticky left-0 top-0 h-[100svh] w-full py-10 sm:py-12 flex items-center justify-center">
+          <CardsContainer className="mx-auto w-full max-w-[350px] h-[410px] sm:h-[450px]">
             {TESTIMONIALS.map((testimonial, index) => (
               <CardTransformed
                 arrayLength={TESTIMONIALS.length}
@@ -150,12 +169,12 @@ export function TestimonialsVariant() {
                 aria-labelledby={`card-${testimonial.id}-title`}
                 aria-describedby={`card-${testimonial.id}-content`}
               >
-                <div className="flex flex-col items-center space-y-4 text-center">
+                <div className="flex flex-col items-center space-y-3 sm:space-y-4 text-center">
                   <ReviewStars
                     className={getReviewStarsClass()}
                     rating={testimonial.rating}
                   />
-                  <div className={`mx-auto w-4/5 text-lg ${getTextClass()}`}>
+                  <div className={`mx-auto w-[90%] sm:w-4/5 text-sm sm:text-base md:text-lg ${getTextClass()}`}>
                     <blockquote cite="#">{testimonial.description}</blockquote>
                   </div>
                 </div>

@@ -234,9 +234,10 @@ export const CrowdCanvas = ({
 
     const render = () => {
       if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.save();
-      ctx.scale(devicePixelRatio, devicePixelRatio);
+      ctx.scale(dpr, dpr);
 
       crowd.forEach((peep) => {
         peep.render(ctx);
@@ -245,12 +246,18 @@ export const CrowdCanvas = ({
       ctx.restore();
     };
 
-    const resize = () => {
+    const resize = (force = false) => {
       if (!canvas) return;
-      stage.width = canvas.clientWidth;
-      stage.height = canvas.clientHeight;
-      canvas.width = stage.width * devicePixelRatio;
-      canvas.height = stage.height * devicePixelRatio;
+      const nextW = canvas.clientWidth;
+      const nextH = canvas.clientHeight;
+      if (!force && Math.abs(nextW - stage.width) < 4 && Math.abs(nextH - stage.height) < 80) {
+        return;
+      }
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      stage.width = nextW;
+      stage.height = nextH;
+      canvas.width = stage.width * dpr;
+      canvas.height = stage.height * dpr;
 
       crowd.forEach((peep) => {
         peep.walk.kill();
@@ -263,21 +270,40 @@ export const CrowdCanvas = ({
       initCrowd();
     };
 
+    let tickerActive = false;
+    const setActive = (active: boolean) => {
+      if (active && !tickerActive) {
+        gsap.ticker.add(render);
+        crowd.forEach((peep) => peep.walk?.resume());
+        tickerActive = true;
+      } else if (!active && tickerActive) {
+        gsap.ticker.remove(render);
+        crowd.forEach((peep) => peep.walk?.pause());
+        tickerActive = false;
+      }
+    };
+
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      setActive(entry.isIntersecting);
+    });
+
     const init = () => {
       createPeeps();
-      resize();
-      gsap.ticker.add(render);
+      resize(true);
+      visibilityObserver.observe(canvas);
+      setActive(true);
     };
 
     img.onload = init;
     img.src = config.src;
 
-    const handleResize = () => resize();
+    const handleResize = () => resize(false);
     window.addEventListener("resize", handleResize);
 
     return () => {
       window.removeEventListener("resize", handleResize);
-      gsap.ticker.remove(render);
+      visibilityObserver.disconnect();
+      setActive(false);
       crowd.forEach((peep) => {
         if (peep.walk) peep.walk.kill();
       });
@@ -298,7 +324,7 @@ export const Skiper39 = () => {
   };
 
   return (
-    <div className="relative h-[80vh] w-full bg-[#0C0C0C] text-[#D7E2EA] overflow-hidden pt-12">
+    <div className="relative min-h-[440px] h-[68vh] sm:h-[80vh] w-full bg-[#0C0C0C] text-[#D7E2EA] overflow-hidden pt-12">
       <div className="relative md:absolute md:top-12 md:left-1/2 md:-translate-x-1/2 flex flex-col items-center justify-center text-center gap-6 z-30 pt-6 md:pt-0 mx-auto px-4">
         <h4 className="text-zinc-400 text-sm uppercase tracking-[0.2em] font-semibold leading-tight">
           Your Brand Deserves This Crowd
@@ -307,7 +333,6 @@ export const Skiper39 = () => {
           <ContactButton 
             onClick={handleContactClick} 
             label="Get in Touch" 
-            className="px-8 py-3 text-xs"
           />
         </Magnet>
       </div>

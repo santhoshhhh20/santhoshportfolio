@@ -11,6 +11,11 @@ export const Preloader = () => {
   const [isDone, setIsDone] = useState(false);
 
   useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setIsDone(true);
+      return;
+    }
+
     // Disable scroll during preload
     document.body.style.overflow = "hidden";
     document.documentElement.style.scrollBehavior = "auto"; // Prevent conflicts during preloading
@@ -119,7 +124,7 @@ export const Preloader = () => {
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 w-screen h-screen bg-[#000000] z-[9999] flex flex-col items-center justify-center overflow-hidden will-change-[transform,opacity]"
+      className="fixed inset-0 w-screen h-[100dvh] bg-[#000000] z-[9999] flex flex-col items-center justify-center overflow-hidden will-change-[transform,opacity]"
     >
       {/* Subtle Radial Glow Behind Text */}
       <div

@@ -1,10 +1,13 @@
 import React from 'react';
+import { ArrowFillButton } from '@/components/ui/arrow-fill-button';
+import { cn } from '@/lib/utils';
 
 interface LiveProjectButtonProps {
   href?: string;
   onClick?: () => void;
   className?: string;
   label?: string;
+  size?: 'sm' | 'md';
 }
 
 export const LiveProjectButton: React.FC<LiveProjectButtonProps> = ({
@@ -12,25 +15,34 @@ export const LiveProjectButton: React.FC<LiveProjectButtonProps> = ({
   onClick,
   className = '',
   label = 'Live Project',
+  size = 'md',
 }) => {
-  const baseClasses = `inline-block rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] font-medium uppercase tracking-widest text-center px-8 py-3 sm:px-10 sm:py-3.5 text-sm sm:text-base hover:bg-[#D7E2EA]/10 transition-all duration-300 ${className}`;
-
-  if (href) {
-    return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={baseClasses}
-      >
-        {label}
-      </a>
-    );
-  }
+  const isExternal = Boolean(href && href !== '#');
 
   return (
-    <button onClick={onClick} className={baseClasses}>
-      {label}
-    </button>
+    <ArrowFillButton
+      btnText={label}
+      href={isExternal ? href : '#'}
+      size={size}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noopener noreferrer' : undefined}
+      onClick={(event) => {
+        if (!isExternal && onClick) {
+          event.preventDefault();
+          onClick();
+        } else {
+          onClick?.();
+        }
+      }}
+      bgColor="#0C0C0C"
+      textColor="#D7E2EA"
+      fillBgColor="#D7E2EA"
+      fillTextColor="#0C0C0C"
+      hoverFillBgColor="#FFFFFF"
+      hoverFillTextColor="#0C0C0C"
+      arrowColor="#0C0C0C"
+      hoverArrowColor="#0C0C0C"
+      className={cn('border-[#D7E2EA]/60', className)}
+    />
   );
 };
