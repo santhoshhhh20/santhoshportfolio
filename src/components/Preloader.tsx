@@ -28,13 +28,10 @@ export const Preloader = () => {
     if (!container || !textContainer || !progress || !glow) return;
 
     const words = [
-      "Hello.",
-      "I'm",
+      "Hi",
+      "I am",
       "Santhosh",
-      "Full Stack Developer",
-      "and",
-      "Founder @ Intasia",
-      "Welcome."
+      "Welcome",
     ];
 
     // Create word elements dynamically
