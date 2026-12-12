@@ -31,13 +31,13 @@ const ACHIEVEMENTS_TOP: AchievementItem[] = [
   },
   {
     num: '04',
-    headline: 'National-Level Filmmaking Winner & Best Filmmaker Award 2024',
+    headline: 'National-Level Filmmaking Winner & Best Filmmaker Award 2026',
     detail: 'Awarded top national honors for visual storytelling and direction.',
     tag: 'Creative',
   },
   {
     num: '05',
-    headline: 'Star Performer of the Year 2025–2026 — TDGMS Association',
+    headline: 'Star Performer of the Year 2026 — TDGMS Association',
     detail: 'Recognized for consistent excellence, leadership, and impact.',
     tag: 'Honor',
   },
@@ -383,7 +383,7 @@ export const AchievementsModal: React.FC<AchievementsModalProps> = ({ isOpen, on
                           Santhosh Kumar V
                         </span>
                         <span className="font-mono text-[10px] uppercase tracking-widest text-[#1d2433]/55">
-                          2024 – 2026 Verified Record
+                          2026 Verified Record
                         </span>
                       </div>
                     </div>
