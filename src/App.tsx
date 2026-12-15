@@ -6,6 +6,7 @@ import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { Preloader } from './components/Preloader';
+import { ChatWidget } from './components/ChatWidget';
 
 const GallerySection = lazy(() =>
   import('./components/GallerySection').then((m) => ({ default: m.GallerySection }))
@@ -54,6 +55,7 @@ function App() {
       <div className="bg-[#0C0C0C] min-h-screen text-[#D7E2EA] font-sans overflow-x-clip select-none">
         {/* Premium cinematic preloader */}
         <Preloader />
+        <ChatWidget />
 
         {/* Hero Section */}
         <HeroSection />
